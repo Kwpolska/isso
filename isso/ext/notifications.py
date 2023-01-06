@@ -168,6 +168,9 @@ class SMTP(object):
         if not subject:
             # Fallback, just in case as an empty subject does not work
             subject = 'isso notification'
+        if not headers:
+            headers = ''
+
         if uwsgi:
             uwsgi.spool({b"subject": subject.encode("utf-8"),
                          b"body": body.encode("utf-8"),
