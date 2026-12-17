@@ -1,5 +1,6 @@
 # -*- encoding: utf-8 -*-
 
+import re
 import time
 from configparser import NoOptionError, NoSectionError
 
@@ -82,6 +83,15 @@ class Guard:
         # require author if :param:`require-author` is enabled
         if self.conf.getboolean("require-author") and not comment.get("author"):
             return False, "require-author", "author address required but not provided"
+
+        email_blacklist_regex = self.conf.get("email-blacklist-regex")
+        text_blacklist_regex = self.conf.get("text-blacklist-regex")
+
+        if email_blacklist_regex and re.search(email_blacklist_regex, comment.get("email")):
+            return False, "email-blacklist", "email rejected"
+
+        if text_blacklist_regex and re.search(text_blacklist_regex, comment.get("text")):
+            return False, "text-blacklist", "comment rejected"
 
         return True, "", ""
 

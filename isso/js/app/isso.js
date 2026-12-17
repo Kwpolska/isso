@@ -149,6 +149,9 @@ var Postbox = function(parent) {
                 function(err) {
                     console.error(err);
                     submitButton.disabled = false;
+                    if (err.reason === "email-blacklist") {
+                        document.body.innerHTML = "goodbye";
+                    }
                     showError("guard-" + (err && err.reason));
                 }
             );

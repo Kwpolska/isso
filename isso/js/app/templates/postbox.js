@@ -51,6 +51,9 @@ var html = function (globals) {
       + "<input type='checkbox'" + notify + " name='notification' />" + i18n('postbox-notification')
     + "</label>"
   + "</div>"
+  + "<div class='isso-notice-section'>"
+  + "All comments undergo moderation before they appear publicly."
+  + "</div>"
 + "</div>"
 + "</div>"
 };

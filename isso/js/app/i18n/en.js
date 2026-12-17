@@ -19,6 +19,9 @@ module.exports = {
     "guard-require-author": "Please provide your name to post this comment.",
     "guard-wrong-input": "Something went wrong posting your comment. Please reload the page and try again.",
 
+    "guard-email-blacklist": "Goodbye.",
+    "guard-text-blacklist": "Your comment has been rejected.",
+
     "num-comments": "One Comment\n{{ n }} Comments",
     "no-comments": "No Comments Yet",
     "atom-feed": "Atom feed",
